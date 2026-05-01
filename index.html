@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RALF DEV | Portfolio</title>
+    
+    <!-- FAVICON - Dito yung CIRCLE LOGO mo -->
+    <link rel="icon" type="image/x-icon" href="img/fav_icon-removebg-preview.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <!-- LOGO AREA - Dito yung TEXT LOGO mo -->
+                <div class="logo">
+                    <img src="img/text_logo.png" alt="Ralf Dev Logo" id="site-logo">
+                </div>
+
+                <!-- DESKTOP NAVIGATION -->
+                <ul class="desktop-nav">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="skills.html" class="nav-link">Skills</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <!-- MOBILE HAMBURGER -->
+                <div class="hamburger" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="close-btn" id="closeBtn"><i class="fas fa-times"></i></div>
+        </div>
+        <ul class="menu-links">
+            <li><a href="index.html" class="nav-link">Home <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="about.html" class="nav-link">About <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="skills.html" class="nav-link">Skills <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="projects.html" class="nav-link">Projects <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="contact.html" class="nav-link">Contact <i class="fas fa-chevron-right"></i></a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section class="hero fade-in-section" id="home">
+        <div class="hero-content">
+            <h1>Hi, I'm <span class="gradient-text">RALF</span></h1>
+            <p class="hero-subtitle">Future IT Professional | Web Developer | Tech Enthusiast</p>
+            <p>Passionate about creating modern, responsive, and user-friendly websites and applications.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn-primary">Hire Me <i class="fas fa-handshake"></i></a>
+                <a href="projects.html" class="btn-secondary">View Works</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT SECTION ========== -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in-section">About <span>Me</span></h2>
+            <div class="about-content">
+                <div class="about-img fade-in-left">
+                    <img src="img/website prof.jpg" alt="Ralf Profile">
+                </div>
+                <div class="about-text fade-in-right">
+                    <h3>Hello, I'm Ralf!</h3>
+                    <p>
+                        I am a dedicated <strong>Associate in Computer Technology (ACT)</strong> student. 
+                        Even though I am still in my first year, I have a strong passion for learning 
+                        Web Development, Designing, and Programming.
+                    </p>
+                    <p>
+                        I specialize in HTML, CSS, and JavaScript. My goal is to create efficient, 
+                        beautiful, and functional digital solutions. I believe that hard work and 
+                        continuous learning are the keys to success in the IT world.
+                    </p>
+                    <div class="info-list">
+                        <div class="info-item"><span>Name:</span> Ralf Renz Anacan</div>
+                        <div class="info-item"><span>Age:</span> 19</div>
+                        <div class="info-item"><span>Email:</span> ralfrenzanacan78@gmail.com</div>
+                        <div class="info-item"><span>Course:</span> Associate in Computer Technology</div>
+                    </div>
+                    <a href="#" class="btn-primary">Download CV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SKILLS SECTION ========== -->
+    <section class="section bg-light" id="skills">
+        <div class="container">
+            <h2 class="section-title fade-in-section">My <span>Skills</span></h2>
+            <div class="skills-grid">
+                <!-- Skill 1 -->
+                <div class="skill-card zoom-in">
+                    <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                    <h3>HTML5</h3>
+                    <p>Structure and semantics of web pages.</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="90%"></div>
+                    </div>
+                </div>
+                <!-- Skill 2 -->
+                <div class="skill-card zoom-in">
+                    <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                    <h3>CSS3 & Bootstrap</h3>
+                    <p>Styling, layouts, and responsive design.</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="85%"></div>
+                    </div>
+                </div>
+                <!-- Skill 3 -->
+                <div class="skill-card zoom-in">
+                    <div class="skill-icon"><i class="fas fa-code"></i></div>
+                    <h3>JavaScript</h3>
+                    <p>Interactivity and dynamic functionalities.</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="75%"></div>
+                    </div>
+                </div>
+                 <!-- Skill 4 -->
+                <div class="skill-card zoom-in">
+                    <div class="skill-icon"><i class="fas fa-database"></i></div>
+                    <h3>Database & SQL</h3>
+                    <p>Managing and organizing data efficiently.</p>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-width="70%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROJECTS SECTION ========== -->
+    <section class="section" id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in-section">Latest <span>Projects</span></h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card fade-in-left">
+                    <img src="img/regal.png" alt="Project 1">
+                    <div class="project-info">
+                        <h3>Regal Timepiece</h3>
+                        <p>A simple yet functional website created using HTML, CSS, and JS.</p>
+                        <a href="#" class="btn-small">View Demo</a>
+                    </div>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card fade-in-section">
+                    <img src="img/Screenshot 2026-04-25 015528.png" alt="Project 2">
+                    <div class="project-info">
+                        <h3>Eudaimon Foundry</h3>
+                        <p>Designing layouts and improving user experience.</p>
+                        <a href="#" class="btn-small">View Demo</a>
+                    </div>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card fade-in-right">
+                    <img src="img/vital.png" alt="Project 3">
+                    <div class="project-info">
+                        <h3>Vital Sync Wellness</h3>
+                        <p>Learning and applying new technologies in web development.</p>
+                        <a href="#" class="btn-small">View Demo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT SECTION ========== -->
+    <section class="section bg-light" id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in-section">Contact <span>Me</span></h2>
+            <div class="contact-container zoom-in">
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer">
+        <div class="container">
+            <h2>RALF DEV</h2>
+            <p>Thank you for visiting my portfolio. Let's connect and create something amazing!</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> Ralf Dev. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

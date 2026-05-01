@@ -1,0 +1,2202 @@
+/* ========== GOOGLE FONTS ========== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #00d4ff;
+    --secondary: #0099cc;
+    --dark: #0f172a;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --text-color: #333;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    color: var(--text-color);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========== REUSABLE CLASSES ========== */
+.section {
+    padding: 80px 0;
+}
+.bg-light { background: var(--light); }
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+.section-title span {
+    color: var(--primary);
+}
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ========== HEADER ========== */
+#header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--shadow);
+    z-index: 999;
+    transition: 0.3s;
+}
+.nav-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    position: relative;
+}
+.logo img {
+    height: 55px; 
+    width: auto;
+}
+.desktop-nav {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    align-items: center;
+}
+
+/* ========== MENU HOVER EFFECTS - MAAANGAS ========== */
+.desktop-nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    padding: 8px 0;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    letter-spacing: 0.5px;
+}
+.desktop-nav a:hover {
+    color: var(--primary);
+    transform: translateY(-3px);
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+}
+.desktop-nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+.desktop-nav a:hover::after {
+    width: 100%;
+    box-shadow: 0 0 8px var(--primary);
+}
+
+/* ========== HAMBURGER MENU ========== */
+.hamburger {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--dark);
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 9999;
+}
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: var(--white);
+    z-index: 9999;
+    transition: 0.5s;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+    padding: 2rem;
+}
+.mobile-menu.active { right: 0; }
+.menu-header {
+    text-align: right;
+    margin-bottom: 2rem;
+}
+.close-btn {
+    font-size: 2rem;
+    cursor: pointer;
+}
+.menu-links {
+    list-style: none;
+}
+.menu-links li {
+    margin: 1.5rem 0;
+}
+.menu-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 1.2rem;
+    display: flex;
+    justify-content: space-between;
+}
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+}
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* ========== HERO SECTION ========== */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 80px;
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+}
+.hero-content {
+    animation: fadeIn 1s ease;
+}
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    margin-bottom: 1rem;
+}
+.hero-subtitle {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+.cta-buttons {
+    margin-top: 2rem;
+}
+.btn-primary {
+    display: inline-block;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    margin: 0 10px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    cursor: pointer;
+}
+.btn-primary:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 212, 255, 0.3);
+}
+.btn-secondary {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 2px solid var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s;
+    background: transparent;
+}
+.btn-secondary:hover {
+    background: var(--primary);
+    transform: translateY(-5px);
+}
+
+/* ========== ABOUT SECTION ========== */
+.about-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+.about-img img {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+.about-text h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+.info-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+.info-item {
+    padding: 0.8rem;
+    border-bottom: 1px solid #eee;
+}
+.info-item span {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* ========== SKILLS SECTION ========== */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+.skill-card {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.skill-card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 0 15px 30px rgba(0, 212, 255, 0.2);
+}
+.skill-icon {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+.skill-bar {
+    width: 100%;
+    height: 10px;
+    background: #e9ecef;
+    border-radius: 10px;
+    margin-top: 1rem;
+    overflow: hidden;
+}
+.skill-progress {
+    height: 100%;
+    background: var(--primary);
+    width: 0;
+    transition: width 1.5s ease;
+}
+
+/* ========== PROJECTS SECTION ========== */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem;
+}
+.project-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+.project-card:hover {
+    transform: translateY(-10px) scale(1.03);
+}
+.project-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+.project-info {
+    padding: 1.5rem;
+}
+.project-info h3 {
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+}
+.btn-small {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+    transition: 0.3s;
+}
+.btn-small:hover {
+    transform: scale(1.1);
+}
+
+/* ========== CONTACT SECTION ========== */
+.contact-container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+.contact-form {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+.form-group {
+    margin-bottom: 1.5rem;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #eee;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    outline: none;
+}
+
+/* ========== FOOTER ========== */
+#footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 3rem 0;
+    width: 100%;
+    margin-top: auto;
+    position: relative;
+    left: 0;
+    bottom: 0;
+}
+#footer h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+.socials {
+    margin: 1.5rem 0;
+}
+.socials a {
+    display: inline-block;
+    width: 45px;
+    height: 45px;
+    line-height: 45px;
+    background: rgba(255,255,255,0.1);
+    color: white;
+    border-radius: 50%;
+    margin: 0 0.5rem;
+    font-size: 1.2rem;
+    transition: all 0.5s ease;
+}
+.socials a:hover {
+    background: var(--primary);
+    transform: rotate(360deg) scale(1.1);
+}
+
+/* ========== ANIMATIONS CLASSES ========== */
+.fade-in-section {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+}
+.fade-in-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.fade-in-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease;
+}
+.fade-in-left.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.fade-in-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s ease;
+}
+.fade-in-right.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.zoom-in {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.zoom-in.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 900px) {
+    .desktop-nav {
+        display: none;
+    }
+    .hamburger {
+        display: block;
+    }
+    .about-content {
+        grid-template-columns: 1fr;
+    }
+    .info-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .section-title {
+        font-size: 2rem;
+    }
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+    .cta-buttons .btn-primary,
+    .cta-buttons .btn-secondary {
+        display: block;
+        width: 80%;
+        margin: 1rem auto;
+    }
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- ABOUT PAGE ONLY STYLES --- */
+.ralfabout_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1e293b;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* Navigation */
+.ralfabout_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfabout_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfabout_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfabout_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfabout_nav_links a:hover,
+.ralfabout_nav_links .ralfabout_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfabout_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- ABOUT PAGE ONLY STYLES --- */
+.ralfabout_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff; /* Puti na likuran katulad sa iyong disenyo */
+    color: #333333; /* Madilim na kulay ng teksto para madaling basahin */
+    line-height: 1.8; /* Dagdag na espasyo sa pagitan ng mga linya */
+}
+
+/* Navigation */
+.ralfabout_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfabout_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfabout_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfabout_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfabout_nav_links a:hover,
+.ralfabout_nav_links .ralfabout_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfabout_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* About Section - Inayos ang lahat ng teksto */
+.ralfabout_section {
+    padding: 4rem 5%;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+}
+
+.ralfabout_container {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 3rem;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ralfabout_image_box {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 180, 216, 0.2);
+}
+
+.ralfabout_profile_img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.ralfabout_image_box:hover .ralfabout_profile_img {
+    transform: scale(1.05);
+}
+
+/* PAMAGAT */
+.ralfabout_title {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #333333; /* Madilim para lumabas */
+    font-weight: 700; /* Mas makapal na letra */
+}
+
+.ralfabout_title span {
+    color: #00b4d8; /* Mananatiling asul ang bahaging ito */
+}
+
+/* PANGALAN NG TRABAHO / POSISYON */
+.ralfabout_subtitle {
+    font-size: 1.3rem;
+    color: #555555; /* Mas madilim kaysa dati */
+    margin-bottom: 1.5rem;
+    font-weight: 600; /* Mas makapal para mabasa agad */
+}
+
+/* PANGUNAHING TEKSTO / PARAGRAPH */
+.ralfabout_text {
+    margin-bottom: 1.2rem;
+    color: #444444; /* Sapat na kadiliman para madaling basahin */
+    font-size: 1.1rem; /* Bahagyang pinalaki ang sukat */
+    font-weight: 400;
+}
+
+/* IMPORMASYON TULAD NG PANGALAN, EMAIL ATBP. */
+.ralfabout_info_grid {
+    margin: 2rem 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+}
+
+.ralfabout_info_item {
+    display: flex;
+    flex-direction: column;
+}
+
+.ralfabout_label {
+    font-weight: 700; /* Mas makapal ang pamagat */
+    color: #0077b6; /* Mas matingkad na asul */
+    font-size: 1.05rem;
+}
+
+.ralfabout_value {
+    color: #333333; /* Madilim ang nilalaman */
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+/* BUTTON */
+.ralfabout_btn {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    background-color: #00b4d8;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    font-size: 1rem;
+}
+
+.ralfabout_btn:hover {
+    background-color: transparent;
+    border-color: #00b4d8;
+    color: #00b4d8;
+}
+
+/* Footer */
+.ralfabout_footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #f5f5f5;
+    color: #555555;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ralfabout_container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .ralfabout_info_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ralfabout_nav_links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        display: none;
+    }
+
+    .ralfabout_nav_links.ralfabout_show {
+        display: flex;
+    }
+
+    .ralfabout_menu_toggle {
+        display: block;
+    }
+
+    .ralfabout_title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfabout_section {
+        padding: 2rem 3%;
+    }
+
+    .ralfabout_title {
+        font-size: 1.7rem;
+    }
+
+    .ralfabout_text {
+        font-size: 1rem;
+    }
+}
+
+/* Footer */
+.ralfabout_footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #0f172a;
+    color: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ralfabout_container {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .ralfabout_info_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .ralfabout_nav_links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        display: none;
+    }
+
+    .ralfabout_nav_links.ralfabout_show {
+        display: flex;
+    }
+
+    .ralfabout_menu_toggle {
+        display: block;
+    }
+
+    .ralfabout_title {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfabout_section {
+        padding: 2rem 3%;
+    }
+
+    .ralfabout_title {
+        font-size: 1.7rem;
+    }
+}
+
+/* --- CONTACT PAGE ONLY STYLES --- */
+.ralfcontact_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1e293b; /* Katulad ng madilim na likuran sa iyong main page */
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* Navigation Bar - Kapareho ng istilo sa main page */
+.ralfcontact_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfcontact_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfcontact_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfcontact_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfcontact_nav_links a:hover,
+.ralfcontact_nav_links .ralfcontact_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfcontact_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- CONTACT PAGE ONLY STYLES --- */
+.ralfcontact_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff; /* Puti na likuran katulad sa iyong nakikita */
+    color: #333333; /* Madilim at madaling basahin na kulay ng teksto */
+    line-height: 1.8; /* Dagdag na espasyo sa pagitan ng mga linya */
+}
+
+/* Navigation Bar */
+.ralfcontact_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfcontact_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfcontact_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfcontact_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfcontact_nav_links a:hover,
+.ralfcontact_nav_links .ralfcontact_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfcontact_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Contact Section */
+.ralfcontact_section {
+    padding: 4rem 5%;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+}
+
+.ralfcontact_container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Information Box */
+.ralfcontact_heading {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: #333333; /* Madilim na kulay para malinaw */
+    font-weight: 700; /* Mas makapal na letra */
+}
+
+.ralfcontact_heading span {
+    color: #00b4d8; /* Mananatiling asul ang bahaging ito */
+}
+
+.ralfcontact_subtext {
+    color: #444444; /* Sapat na kadiliman para madaling basahin */
+    font-size: 1.15rem; /* Bahagyang pinalaki ang sukat */
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+}
+
+.ralfcontact_details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.ralfcontact_detail_item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.ralfcontact_icon {
+    font-size: 1.8rem;
+    color: #00b4d8;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(0, 180, 216, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ralfcontact_detail_item h4 {
+    margin: 0;
+    color: #222222; /* Napakalinaw na kulay */
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.ralfcontact_detail_item p {
+    margin: 0;
+    color: #333333; /* Madilim at madaling basahin */
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.ralfcontact_socials {
+    display: flex;
+    gap: 1rem;
+}
+
+.ralfcontact_social_link {
+    width: 45px;
+    height: 45px;
+    background-color: #f0f0f0;
+    color: #333333;
+    text-decoration: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.ralfcontact_social_link:hover {
+    background-color: #00b4d8;
+    color: #ffffff;
+    transform: translateY(-3px);
+}
+
+/* Form Box */
+.ralfcontact_form_box {
+    background-color: #f9f9f9;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.ralfcontact_form_group {
+    margin-bottom: 1.5rem;
+}
+
+.ralfcontact_form_group label {
+    display: block;
+    color: #222222;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    font-size: 1.05rem;
+}
+
+.ralfcontact_form_group input,
+.ralfcontact_form_group textarea {
+    width: 100%;
+    padding: 0.9rem;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #333333;
+    background-color: #ffffff;
+    transition: border-color 0.3s ease;
+}
+
+.ralfcontact_form_group input:focus,
+.ralfcontact_form_group textarea:focus {
+    outline: none;
+    border-color: #00b4d8;
+    box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.1);
+}
+
+.ralfcontact_submit_btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: #00b4d8;
+    color: #ffffff;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ralfcontact_submit_btn:hover {
+    background-color: #0077b6;
+    transform: translateY(-2px);
+}
+
+/* Footer */
+.ralfcontact_footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #f5f5f5;
+    color: #444444;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ralfcontact_container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .ralfcontact_info_box {
+        text-align: center;
+    }
+
+    .ralfcontact_detail_item {
+        justify-content: center;
+    }
+
+    .ralfcontact_socials {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .ralfcontact_nav_links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        display: none;
+    }
+
+    .ralfcontact_nav_links.ralfcontact_show {
+        display: flex;
+    }
+
+    .ralfcontact_menu_toggle {
+        display: block;
+    }
+
+    .ralfcontact_heading {
+        font-size: 2rem;
+    }
+
+    .ralfcontact_form_box {
+        padding: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfcontact_section {
+        padding: 2rem 3%;
+    }
+
+    .ralfcontact_heading {
+        font-size: 1.7rem;
+    }
+
+    .ralfcontact_subtext {
+        font-size: 1.05rem;
+    }
+}
+
+/* --- GALLERY PAGE ONLY STYLES --- */
+.ralfgallery_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1e293b; /* Kapareho ng madilim na likuran sa main page */
+    color: #ffffff; /* Maliwanag at madaling basahin sa madilim na likuran */
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.ralfgallery_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfgallery_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfgallery_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfgallery_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfgallery_nav_links a:hover,
+.ralfgallery_nav_links .ralfgallery_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfgallery_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* --- GALLERY PAGE ONLY STYLES --- */
+.ralfgallery_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff; /* Puti na likuran katulad sa iyong pahina */
+    color: #333333; /* Madilim at madaling basahin na kulay */
+    line-height: 1.8; /* Dagdag na espasyo sa pagitan ng mga linya */
+}
+
+/* Navigation Bar */
+.ralfgallery_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfgallery_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfgallery_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfgallery_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfgallery_nav_links a:hover,
+.ralfgallery_nav_links .ralfgallery_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfgallery_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Gallery Section */
+.ralfgallery_section {
+    padding: 4rem 5%;
+    min-height: calc(100vh - 80px);
+    background-color: #ffffff;
+}
+
+.ralfgallery_container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ralfgallery_header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.ralfgallery_heading {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #00b4d8; /* Matingkad na asul, madaling makita */
+    font-weight: 700; /* Napakakapal para siguradong mababasa */
+}
+
+.ralfgallery_subtext {
+    color: #444444; /* Sapat na kadiliman, hindi masakit sa mata */
+    font-size: 1.15rem; /* Bahagyang pinalaki ang sukat */
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* Filter Buttons */
+.ralfgallery_filter_buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+}
+
+.ralfgallery_filter_btn {
+    padding: 0.7rem 1.8rem;
+    background-color: transparent;
+    color: #333333; /* Madilim na kulay para mabasa */
+    border: 2px solid #00b4d8;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600; /* Kapal ng letra */
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ralfgallery_filter_btn:hover,
+.ralfgallery_filter_btn.ralfgallery_active_filter {
+    background-color: #00b4d8;
+    color: #ffffff; /* Puti na teksto sa loob ng asul na pindutan */
+}
+
+/* Gallery Grid */
+.ralfgallery_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.8rem;
+}
+
+.ralfgallery_item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    height: 240px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    background-color: #f8f9fa; /* Bahagyang kulay para hindi puti na puti lang */
+}
+
+.ralfgallery_img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.ralfgallery_item:hover .ralfgallery_img {
+    transform: scale(1.1);
+}
+
+.ralfgallery_overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 180, 216, 0.6));
+    color: white;
+    padding: 1.5rem;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.ralfgallery_item:hover .ralfgallery_overlay {
+    transform: translateY(0);
+}
+
+.ralfgallery_overlay h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+    color: #ffffff; /* Malinaw na puting teksto */
+    font-weight: 700;
+}
+
+.ralfgallery_overlay p {
+    margin: 0;
+    font-size: 1rem;
+    color: #e0f7fa; /* Maliwanag na kulay, madaling basahin */
+    font-weight: 500;
+}
+
+/* Footer */
+.ralfgallery_footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #f5f5f5;
+    color: #444444;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ralfgallery_heading {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ralfgallery_nav_links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        display: none;
+    }
+
+    .ralfgallery_nav_links.ralfgallery_show {
+        display: flex;
+    }
+
+    .ralfgallery_menu_toggle {
+        display: block;
+    }
+
+    .ralfgallery_heading {
+        font-size: 2rem;
+    }
+
+    .ralfgallery_filter_btn {
+        padding: 0.6rem 1.4rem;
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfgallery_section {
+        padding: 2rem 3%;
+    }
+
+    .ralfgallery_heading {
+        font-size: 1.7rem;
+    }
+
+    .ralfgallery_subtext {
+        font-size: 1rem;
+    }
+
+    .ralfgallery_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- PROJECTS PAGE ONLY STYLES --- */
+.ralfproject_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #1e293b; /* Kapareho ng madilim na likuran sa iyong main page */
+    color: #ffffff; /* Maliwanag at madaling basahin sa madilim na likuran */
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.ralfproject_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfproject_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfproject_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfproject_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.ralfproject_nav_links a:hover,
+.ralfproject_nav_links .ralfproject_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfproject_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Projects Section */
+.ralfproject_section {
+    padding: 4rem 5%;
+    min-height: calc(100vh - 80px);
+}
+
+.ralfproject_container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ralfproject_header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.ralfproject_heading {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: #ffffff; /* Malinaw na puting kulay */
+    font-weight: 700;
+}
+
+.ralfproject_heading span {
+    color: #00b4d8; /* Asul na katulad sa iyong disenyo */
+}
+
+.ralfproject_subtext {
+    color: #e2e8f0; /* Maliwanag at madaling basahin */
+    font-size: 1.15rem;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 400;
+}
+
+/* Projects Grid */
+.ralfproject_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* Project Card */
+.ralfproject_card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ralfproject_card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(0, 180, 216, 0.2);
+}
+
+.ralfproject_img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.ralfproject_content {
+    padding: 1.8rem;
+}
+
+.ralfproject_title {
+    font-size: 1.4rem;
+    margin-bottom: 0.8rem;
+    color: #1e293b; /* Madilim at malinaw sa puting likuran */
+    font-weight: 700;
+}
+
+.ralfproject_description {
+    font-size: 1rem;
+    color: #475569; /* Sapat na kadiliman para madaling basahin */
+    margin-bottom: 1.2rem;
+    line-height: 1.7;
+}
+
+.ralfproject_tech {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.ralfproject_tech span {
+    background-color: #e0f7fa;
+    color: #0077b6;
+    padding: 0.3rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.ralfproject_buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ralfproject_btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.ralfproject_btn_demo {
+    background-color: #00b4d8;
+    color: #ffffff;
+    border: 2px solid #00b4d8;
+}
+
+.ralfproject_btn_demo:hover {
+    background-color: #0077b6;
+    border-color: #0077b6;
+}
+
+.ralfproject_btn_code {
+    background-color: transparent;
+    color: #00b4d8;
+    border: 2px solid #00b4d8;
+}
+
+.ralfproject_btn_code:hover {
+    background-color: #00b4d8;
+    color: #ffffff;
+}
+
+/* --- PROJECTS PAGE ONLY STYLES --- */
+.ralfproject_body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #ffffff; /* White background as seen in your screenshot */
+    color: #1e293b; /* Dark, clear text color */
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.ralfproject_nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    color: #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 9999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.ralfproject_logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00b4d8;
+    text-shadow: 0 0 2px #0077b6;
+}
+
+.ralfproject_nav_links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+}
+
+.ralfproject_nav_links a {
+    text-decoration: none;
+    color: #1e293b;
+    font-weight: 600; /* Made navigation text bolder */
+    transition: color 0.3s ease;
+    font-size: 1.05rem;
+}
+
+.ralfproject_nav_links a:hover,
+.ralfproject_nav_links .ralfproject_active {
+    color: #00b4d8;
+    border-bottom: 2px solid #00b4d8;
+}
+
+.ralfproject_menu_toggle {
+    display: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Projects Section */
+.ralfproject_section {
+    padding: 4rem 5%;
+    min-height: calc(100vh - 80px);
+    background-color: #ffffff;
+}
+
+.ralfproject_container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ralfproject_header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.ralfproject_heading {
+    font-size: 3rem; /* Larger size */
+    margin-bottom: 1rem;
+    color: #00b4d8; /* Bright blue, clear and visible */
+    font-weight: 800; /* Extra bold */
+}
+
+.ralfproject_subtext {
+    color: #27374d; /* Darker color for maximum readability */
+    font-size: 1.2rem; /* Larger text size */
+    max-width: 850px;
+    margin: 0 auto;
+    font-weight: 500; /* Medium bold */
+    opacity: 1 !important; /* Ensure it is fully visible */
+}
+
+/* Projects Grid */
+.ralfproject_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+/* Project Card */
+.ralfproject_card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ralfproject_card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 180, 216, 0.2);
+}
+
+.ralfproject_img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.ralfproject_content {
+    padding: 1.8rem;
+}
+
+.ralfproject_title {
+    font-size: 1.5rem; /* Larger title */
+    margin-bottom: 0.8rem;
+    color: #1e293b; /* Very dark for clear reading */
+    font-weight: 700; /* Bold */
+    opacity: 1 !important;
+}
+
+.ralfproject_description {
+    font-size: 1.05rem; /* Slightly bigger text */
+    color: #334155; /* Dark gray, easy to read */
+    margin-bottom: 1.2rem;
+    line-height: 1.7;
+    font-weight: 500;
+    opacity: 1 !important;
+}
+
+.ralfproject_tech {
+    display: flex;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.ralfproject_tech span {
+    background-color: #e0f7fa;
+    color: #0077b6;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.ralfproject_buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.ralfproject_btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.8rem 1.2rem;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.ralfproject_btn_demo {
+    background-color: #00b4d8;
+    color: #ffffff;
+    border: 2px solid #00b4d8;
+}
+
+.ralfproject_btn_demo:hover {
+    background-color: #0077b6;
+    border-color: #0077b6;
+}
+
+.ralfproject_btn_code {
+    background-color: transparent;
+    color: #00b4d8;
+    border: 2px solid #00b4d8;
+}
+
+.ralfproject_btn_code:hover {
+    background-color: #00b4d8;
+    color: #ffffff;
+}
+
+/* Footer */
+.ralfproject_footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #f5f5f5;
+    color: #333333;
+    font-weight: 500;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ralfproject_heading {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ralfproject_nav_links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        display: none;
+    }
+
+    .ralfproject_nav_links.ralfproject_show {
+        display: flex;
+    }
+
+    .ralfproject_menu_toggle {
+        display: block;
+    }
+
+    .ralfproject_heading {
+        font-size: 2.2rem;
+    }
+
+    .ralfproject_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfproject_section {
+        padding: 2rem 3%;
+    }
+
+    .ralfproject_heading {
+        font-size: 1.9rem;
+    }
+
+    .ralfproject_subtext {
+        font-size: 1.1rem;
+    }
+
+    .ralfproject_content {
+        padding: 1.4rem;
+    }
+}
+/* Footer */
+.ralfproject_footer {
+    text-align: center;
+    padding: 1.5rem;
+    background-color: #0f172a;
+    color: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ralfproject_heading {
+        font-size: 2.3rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .ralfproject_nav_links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+        display: none;
+    }
+
+    .ralfproject_nav_links.ralfproject_show {
+        display: flex;
+    }
+
+    .ralfproject_menu_toggle {
+        display: block;
+    }
+
+    .ralfproject_heading {
+        font-size: 2rem;
+    }
+
+    .ralfproject_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfproject_section {
+        padding: 2rem 3%;
+    }
+
+    .ralfproject_heading {
+        font-size: 1.7rem;
+    }
+
+    .ralfproject_subtext {
+        font-size: 1rem;
+    }
+
+    .ralfproject_content {
+        padding: 1.4rem;
+    }
+}
+
+/* ==============================================
+   STYLES PARA SA SKILLS PAGE LANG
+   ============================================== */
+
+.ralfdev-skills-page-wrapper * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.ralfdev-skills-page-wrapper {
+    background-color: #1e293b;
+    min-height: 100vh;
+}
+
+/* --------------------------
+   HEADER / NAVIGATION
+   -------------------------- */
+.ralfdev-skills-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 5%;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+.ralfdev-skills-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #0ea5e9;
+    letter-spacing: 1px;
+}
+
+.ralfdev-skills-nav a {
+    margin-left: 2rem;
+    text-decoration: none;
+    color: #0f172a;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    font-size: 1rem;
+}
+
+.ralfdev-skills-nav a:hover,
+.ralfdev-skills-nav a.ralfdev-skills-active {
+    color: #0ea5e9;
+}
+
+/* --------------------------
+   MAIN CONTENT - Inayos ang kulay ng teksto
+   -------------------------- */
+.ralfdev-skills-content {
+    padding: 4rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ralfdev-skills-container {
+    width: 100%;
+    max-width: 1200px;
+    text-align: center;
+}
+
+/* Mas maliwanag at madaling basahin na kulay */
+.ralfdev-skills-main-title {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+    color: #ffffff; /* Puti para kitang-kita */
+    font-weight: 700;
+}
+
+.ralfdev-skills-sub-heading {
+    font-size: 1.2rem;
+    color: #f1f5f9; /* Maputing asul, malinaw basahin */
+    margin-bottom: 3.5rem;
+    font-weight: 400;
+}
+
+/* --------------------------
+   SKILLS CARDS
+   -------------------------- */
+.ralfdev-skills-grid-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.ralfdev-skills-card {
+    background-color: #334155;
+    padding: 2.5rem 2rem;
+    border-radius: 16px;
+    transition: all 0.4s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.ralfdev-skills-card:hover {
+    transform: translateY(-12px);
+    border-color: #0ea5e9;
+    box-shadow: 0 15px 35px rgba(14, 165, 233, 0.2);
+}
+
+.ralfdev-skills-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.ralfdev-skills-tech-name {
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+    color: #38bdf8; /* Maliwanag na asul */
+    font-weight: 600;
+}
+
+.ralfdev-skills-description {
+    color: #e2e8f0; /* Malinaw na kulay, hindi malabo */
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+/* --------------------------
+   PROGRESS BAR
+   -------------------------- */
+.ralfdev-skills-progress-track {
+    width: 100%;
+    height: 12px;
+    background-color: #475569;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 0.8rem;
+}
+
+.ralfdev-skills-progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+    border-radius: 6px;
+    transition: width 1.5s ease-in-out;
+}
+
+.ralfdev-skills-percent {
+    font-weight: 600;
+    color: #ffffff; /* Puti para kitang-kita */
+    font-size: 1.1rem;
+}
+
+/* --------------------------
+   RESPONSIVE DESIGN
+   -------------------------- */
+@media (max-width: 768px) {
+    .ralfdev-skills-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem 3%;
+    }
+
+    .ralfdev-skills-nav a {
+        margin: 0 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .ralfdev-skills-main-title {
+        font-size: 2rem;
+    }
+
+    .ralfdev-skills-sub-heading {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ralfdev-skills-grid-layout {
+        grid-template-columns: 1fr;
+    }
+}
+

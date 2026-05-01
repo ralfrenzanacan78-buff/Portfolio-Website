@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RALF DEV | Portfolio</title>
+    
+    <!-- FAVICON - Dito yung CIRCLE LOGO mo -->
+    <link rel="icon" type="image/x-icon" href="img/fav_icon-removebg-preview.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <!-- LOGO AREA - Dito yung TEXT LOGO mo -->
+                <div class="logo">
+                    <img src="img/text_logo.png" alt="Ralf Dev Logo" id="site-logo">
+                </div>
+
+                <!-- DESKTOP NAVIGATION -->
+                <ul class="desktop-nav">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="skills.html" class="nav-link">Skills</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <!-- MOBILE HAMBURGER -->
+                <div class="hamburger" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="close-btn" id="closeBtn"><i class="fas fa-times"></i></div>
+        </div>
+        <ul class="menu-links">
+            <li><a href="index.html" class="nav-link">Home <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="about.html" class="nav-link">About <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="skills.html" class="nav-link">Skills <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="projects.html" class="nav-link">Projects <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="contact.html" class="nav-link">Contact <i class="fas fa-chevron-right"></i></a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Gallery Section -->
+    <section class="ralfgallery_section">
+        <div class="ralfgallery_container">
+            <div class="ralfgallery_header">
+                <h2 class="ralfgallery_heading">My <span>Gallery</span></h2>
+                <p class="ralfgallery_subtext">
+                    Ilan sa mga larawan, proyekto, at mga bagay na nagbibigay-inspirasyon sa aking paglalakbay bilang isang web developer at mahilig sa teknolohiya.
+                </p>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="ralfgallery_filter_buttons">
+                <button class="ralfgallery_filter_btn ralfgallery_active_filter" data-filter="all">All</button>
+                <button class="ralfgallery_filter_btn" data-filter="web">Web Projects</button>
+                <button class="ralfgallery_filter_btn" data-filter="design">Designs</button>
+                <button class="ralfgallery_filter_btn" data-filter="personal">Personal</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="ralfgallery_grid" id="ralfgalleryGrid">
+                <!-- Item 1 -->
+                <div class="ralfgallery_item" data-category="web">
+                    <img src="img/vital.png" alt="Web Project 1" class="ralfgallery_img">
+                    <div class="ralfgallery_overlay">
+                        <h3>Portfolio Website</h3>
+                        <p>HTML, CSS, JavaScript</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="ralfgallery_item" data-category="design">
+                    <img src="img/website portfolio.png" alt="UI Design" class="ralfgallery_img">
+                    <div class="ralfgallery_overlay">
+                        <h3>User Interface Design</h3>
+                        <p>Figma & Adobe XD</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="ralfgallery_item" data-category="web">
+                    <img src="img/regal.png" alt="E-commerce Site" class="ralfgallery_img">
+                    <div class="ralfgallery_overlay">
+                        <h3>E-commerce Platform</h3>
+                        <p>PHP & MySQL</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="ralfgallery_item" data-category="personal">
+                    <img src="img/tech con.png" alt="Tech Event" class="ralfgallery_img">
+                    <div class="ralfgallery_overlay">
+                        <h3>Tech Conference</h3>
+                        <p>Learning & Networking</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="ralfgallery_item" data-category="design">
+                    <img src="body img/logo des.png" alt="Logo Design" class="ralfgallery_img">
+                    <div class="ralfgallery_overlay">
+                        <h3>Brand Logo Design</h3>
+                        <p>Photoshop & Illustrator</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="ralfgallery_item" data-category="web">
+                    <img src="body img/blog img.png" alt="Blog Website" class="ralfgallery_img">
+                    <div class="ralfgallery_overlay">
+                        <h3>Personal Blog</h3>
+                        <p>WordPress & Custom Code</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer">
+        <div class="container">
+            <h2>RALF DEV</h2>
+            <p>Thank you for visiting my portfolio. Let's connect and create something amazing!</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> Ralf Dev. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

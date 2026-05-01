@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RALF DEV | Portfolio</title>
+    
+    <!-- FAVICON - Dito yung CIRCLE LOGO mo -->
+    <link rel="icon" type="image/x-icon" href="img/fav_icon-removebg-preview.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <!-- LOGO AREA - Dito yung TEXT LOGO mo -->
+                <div class="logo">
+                    <img src="img/text_logo.png" alt="Ralf Dev Logo" id="site-logo">
+                </div>
+
+                <!-- DESKTOP NAVIGATION -->
+                <ul class="desktop-nav">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About</a></li>
+                    <li><a href="skills.html" class="nav-link">Skills</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+
+                <!-- MOBILE HAMBURGER -->
+                <div class="hamburger" id="hamburgerBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-header">
+            <div class="close-btn" id="closeBtn"><i class="fas fa-times"></i></div>
+        </div>
+        <ul class="menu-links">
+            <li><a href="index.html" class="nav-link">Home <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="about.html" class="nav-link">About <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="skills.html" class="nav-link">Skills <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="projects.html" class="nav-link">Projects <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="gallery.html" class="nav-link">Gallery <i class="fas fa-chevron-right"></i></a></li>
+            <li><a href="contact.html" class="nav-link">Contact <i class="fas fa-chevron-right"></i></a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+
+   
+      <!-- Projects Section -->
+    <section class="ralfproject_section">
+        <div class="ralfproject_container">
+            <div class="ralfproject_header">
+                <h2 class="ralfproject_heading">My <span>Projects</span></h2>
+                <p class="ralfproject_subtext">
+                    Here are some of the projects I have worked on, ranging from simple web pages to full functional systems. Each project is built using modern technologies to ensure they are fast, responsive, and easy to use.
+                </p>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="ralfproject_grid">
+                <!-- Project Item 1 -->
+                <div class="ralfproject_card">
+                    <img src="body img/per port.png" alt="Portfolio Website" class="ralfproject_img">
+                    <div class="ralfproject_content">
+                        <h3 class="ralfproject_title">Personal Portfolio Website</h3>
+                        <p class="ralfproject_description">A personal website that introduces my background, skills, and works. Designed to be fully responsive and accessible on all devices.</p>
+                        <div class="ralfproject_tech">
+                            <span>HTML</span>
+                            <span>CSS</span>
+                            <span>JavaScript</span>
+                        </div>
+                        <div class="ralfproject_buttons">
+                            <a href="#" class="ralfproject_btn ralfproject_btn_demo">Live Demo</a>
+                            <a href="#" class="ralfproject_btn ralfproject_btn_code">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Item 2 -->
+                <div class="ralfproject_card">
+                    <img src="body img/online.png" alt="E-commerce System" class="ralfproject_img">
+                    <div class="ralfproject_content">
+                        <h3 class="ralfproject_title">Online Store System</h3>
+                        <p class="ralfproject_description">A complete system for online selling. It includes features for customers to browse and purchase products, as well as an admin panel for managing inventory and orders.</p>
+                        <div class="ralfproject_tech">
+                            <span>PHP</span>
+                            <span>MySQL</span>
+                            <span>Bootstrap</span>
+                        </div>
+                        <div class="ralfproject_buttons">
+                            <a href="#" class="ralfproject_btn ralfproject_btn_demo">Live Demo</a>
+                            <a href="#" class="ralfproject_btn ralfproject_btn_code">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Item 3 -->
+                <div class="ralfproject_card">
+                    <img src="body img/sy.png" alt="School Management" class="ralfproject_img">
+                    <div class="ralfproject_content">
+                        <h3 class="ralfproject_title">School Record System</h3>
+                        <p class="ralfproject_description">A system designed to manage student records, teacher information, grades, and other school data efficiently. It helps organize information in a secure and easy-to-access way.</p>
+                        <div class="ralfproject_tech">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>SQLite</span>
+                        </div>
+                        <div class="ralfproject_buttons">
+                            <a href="#" class="ralfproject_btn ralfproject_btn_demo">Live Demo</a>
+                            <a href="#" class="ralfproject_btn ralfproject_btn_code">View Code</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Item 4 -->
+                <div class="ralfproject_card">
+                    <img src="body img/blog web.png" alt="Blog Website" class="ralfproject_img">
+                    <div class="ralfproject_content">
+                        <h3 class="ralfproject_title">Personal Blog Website</h3>
+                        <p class="ralfproject_description">A platform where users can write, publish, and share articles and ideas. It comes with an easy-to-use content management system and a clean, modern layout.</p>
+                        <div class="ralfproject_tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                        </div>
+                        <div class="ralfproject_buttons">
+                            <a href="#" class="ralfproject_btn ralfproject_btn_demo">Live Demo</a>
+                            <a href="#" class="ralfproject_btn ralfproject_btn_code">View Code</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="footer">
+        <div class="container">
+            <h2>RALF DEV</h2>
+            <p>Thank you for visiting my portfolio. Let's connect and create something amazing!</p>
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <p class="copyright">&copy; <span id="year"></span> Ralf Dev. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
